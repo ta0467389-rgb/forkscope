@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Forkscope"
+description = "A web dashboard for monitoring Ethereum arbitrage opportunities, operator controls, wallet workflows, and scanner activity."
+version = "1.0.0"
+id = "artifacts/forkscope-web"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 26079
+
+[services.development]
+run = "pnpm --filter @workspace/forkscope-web run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/forkscope-web", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/forkscope-web/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "26079"
+BASE_PATH = "/"

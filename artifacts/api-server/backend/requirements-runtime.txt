@@ -1,0 +1,11 @@
+fastapi==0.110.1
+uvicorn==0.25.0
+psycopg[binary,pool]==3.3.9
+pydantic==2.14.4
+python-dotenv==1.2.4
+httpx==0.28.1
+eth-account==0.13.5
+eth-abi==5.2.0
+eth-utils==5.2.0
+numpy==2.4.6
+websocket-client==1.9.2

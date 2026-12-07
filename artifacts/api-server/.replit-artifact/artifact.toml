@@ -1,0 +1,43 @@
+kind = "api"
+previewPath = "/api"
+title = "API Server"
+version = "1.0.0"
+id = "3B4_FFSkEVBkAeYMFRJ2e"
+
+[[services]]
+localPort = 8080
+name = "API Server"
+paths = ["/api"]
+
+[services.development]
+run = "pnpm --filter @workspace/api-server run dev"
+
+[services.development.env]
+WORKER_ENABLED = "0"
+LAYER2_WORKER_ENABLED = "1"
+AUTO_INSTALL_ANVIL = "0"
+ALLOW_LIVE_MAINNET = "0"
+CUSTODY_EXECUTION_ENABLED = "0"
+FLASHARB_DATA_DIR = "../../generated-artifacts/forkscope-api"
+
+[services.production]
+
+[services.production.build]
+args = ["uv", "pip", "install", "--system", "-r", "artifacts/api-server/backend/requirements-runtime.txt"]
+
+[services.production.build.env]
+NODE_ENV = "production"
+
+[services.production.run]
+args = ["python3", "-m", "uvicorn", "server:app", "--app-dir", "artifacts/api-server/backend", "--host", "0.0.0.0", "--port", "8080"]
+
+[services.production.run.env]
+PORT = "8080"
+WORKER_ENABLED = "0"
+AUTO_INSTALL_ANVIL = "0"
+ALLOW_LIVE_MAINNET = "0"
+CUSTODY_EXECUTION_ENABLED = "0"
+FLASHARB_DATA_DIR = "/tmp/forkscope-api"
+
+[services.production.health.startup]
+path = "/api/health"

@@ -1,0 +1,28 @@
+[project]
+name = "repl-nix-workspace"
+version = "0.1.0"
+description = "Add your description here"
+authors = [
+    { name = "aazp41343-design", email = "aazp41343@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "eth-abi==5.2.0",
+    "eth-account==0.13.5",
+    "eth-utils==5.2.0",
+    "fastapi==0.110.1",
+    "httpx==0.28.1",
+    "numpy==2.4.6",
+    "psycopg[binary,pool]==3.3.9",
+    "pydantic==2.14.4",
+    "python-dotenv==1.2.4",
+    "uvicorn==0.25.0",
+    "websocket-client==1.9.2",
+]
+
+[project.scripts]
+repl-nix-workspace = "repl_nix_workspace:main"
+
+[build-system]
+requires = ["uv_build>=0.13.4,<0.14.0"]
+build-backend = "uv_build"
